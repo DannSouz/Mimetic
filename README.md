@@ -4,7 +4,7 @@
   <img src="static/typeapp_icon.png" alt="TypeApp Icon" width="76" />
 </p>
 
-Aplicativo web **100% local**, gratuito e sem dependências externas (apenas **Python 3 stdlib + SQLite + HTML/CSS/JS**) para estudar inglês **ouvindo, digitando e praticando shadowing junto com vídeos reais** com identidade visual pastel feminina (rosa-blush, berry e lilás).
+Aplicativo web **100% local**, gratuito e sem dependências externas (apenas **Python 3 stdlib + SQLite + HTML/CSS/JS**) para estudar inglês **ouvindo, digitando e praticando shadowing junto com vídeos reais**.
 
 ---
 
