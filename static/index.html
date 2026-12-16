@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeApp — Aprenda inglês ouvindo e digitando com vídeos</title>
+  <link rel="icon" type="image/png" href="/static/typeapp_icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Header (Typtation layout) -->
+  <header class="top-header no-print">
+    <div class="header-inner">
+      <a href="#explore" class="brand" id="brand-link">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+          </svg>
+        </span>
+        <span class="brand-wordmark"><span>Type</span><span class="brand-accent">App</span></span>
+        <span class="brand-local-badge">STUDIO</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Principal">
+        <button class="nav-link active" data-route="explore" data-i18n="nav_explore">Explorar</button>
+        <button class="nav-link" data-route="notebook" data-i18n="nav_notebook">Caderno</button>
+        <button class="nav-link" data-route="wordbook" data-i18n="nav_wordbook">Vocabulário</button>
+        <button class="nav-link" data-route="method" data-i18n="nav_method">Método</button>
+      </nav>
+
+      <div class="header-actions">
+        <select id="lang-select" class="lang-select" title="Idioma da interface">
+          <option value="pt">PT-BR</option>
+          <option value="en">EN</option>
+        </select>
+        <button id="btn-start-quick" class="btn-primary-pill" data-i18n="btn_add_video">+ Adicionar vídeo</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main SPA View Container -->
+  <main class="main-container" id="app-root">
+    <!-- ==================== EXPLORE VIEW ==================== -->
+    <section id="view-explore" class="view active">
+      <div class="hero-compact">
+        <p class="eyebrow" data-i18n="hero_eyebrow">OUÇA · DIGITE · DOMINE O INGLÊS</p>
+        <h1 class="editorial-title">
+          <span data-i18n="hero_title_1">Transforme o inglês que você ouve</span><br />
+          <span class="text-green" data-i18n="hero_title_2">no inglês que você entende e fala.</span>
+        </h1>
+        <p class="hero-subtitle" data-i18n="hero_sub">
+          Pratique ditado interativo com vídeos reais do YouTube, arquivos locais ou roteiros em áudio. 100% local, sem limites e com todos os modos liberados.
+        </p>
+      </div>
+
+      <!-- Daily Stats Banner -->
+      <div class="stats-pill-bar" id="explore-stats-bar">
+        <span class="stats-dot"></span>
+        <span id="explore-stats-text">Prática de hoje: 0 frases · Palavras captadas: 0 · Sem erros: 0</span>
+      </div>
+
+      <!-- Filter & Search Controls (Exact Typtation /explore layout) -->
+      <div class="explore-controls card">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="explore-search" placeholder="Buscar por título..." />
+          </div>
+          <div class="sort-pills" id="sort-pills">
+            <button class="pill active" data-sort="newest" data-i18n="sort_newest">Recentes</button>
+            <button class="pill" data-sort="popular" data-i18n="sort_popular">Populares</button>
+            <button class="pill" data-sort="shortest" data-i18n="sort_shortest">Mais curtos</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <div class="pill-group" id="level-pills">
+            <button class="pill active" data-level="all" data-i18n="lvl_all">Todos os níveis</button>
+            <button class="pill" data-level="Beginner">Iniciante (A1–A2)</button>
+            <button class="pill" data-level="Intermediate">Intermediário (B1–B2)</button>
+            <button class="pill" data-level="Advanced">Avançado (C1)</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <div class="pill-group" id="category-pills">
+            <button class="pill active" data-category="all" data-i18n="cat_all">Todas</button>
+            <button class="pill" data-category="Sitcoms & Friends">Sitcoms & Friends</button>
+            <button class="pill" data-category="Animação & Filmes">Animação & Filmes</button>
+            <button class="pill" data-category="BBC & Aulas">BBC & Aulas</button>
+            <button class="pill" data-category="Daily Conversation">Daily Conversation</button>
+            <button class="pill" data-category="Business">Business</button>
+            <button class="pill" data-category="Travel">Travel</button>
+            <button class="pill" data-category="Education">Education</button>
+            <button class="pill" data-category="Entertainment">Entertainment</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video Grid -->
+      <div class="section-header">
+        <h2 class="section-title"><span id="video-count-num">0</span> <span data-i18n="videos_to_practice">vídeos para praticar</span></h2>
+        <button class="btn-outline-sm" id="btn-inline-add">+ <span data-i18n="import_yt_short">Importar do YouTube / Arquivo</span></button>
+      </div>
+      <div class="video-grid" id="video-grid"></div>
+    </section>
+
+    <!-- ==================== STUDY / PRACTICE VIEW ==================== -->
+    <section id="view-study" class="view">
+      <div class="study-top-row no-print">
+        <button class="btn-back-pill" id="btn-back-explore">← <span data-i18n="back_home">Explorar</span></button>
+        <div class="study-top-actions">
+          <button class="btn-outline-sm" id="btn-sound-toggle" title="Efeitos sonoros de tecla">🔊 <span data-i18n="sound_on">Som ligado</span></button>
+          <button class="btn-outline-sm" id="btn-edit-subtitles">✎ <span data-i18n="edit_subs">Editar legendas</span></button>
+        </div>
+      </div>
+
+      <div class="study-header no-print">
+        <h1 class="study-title" id="study-video-title">Carregando...</h1>
+        <div class="study-meta" id="study-video-meta"></div>
+      </div>
+
+      <!-- Progress Bar + Listen through (Sleek Typtation layout) -->
+      <div class="progress-row no-print">
+        <div class="progress-track">
+          <div class="progress-fill" id="study-progress-fill" style="width: 0%"></div>
+        </div>
+        <button class="btn-listen-through" id="btn-listen-through">
+          <span class="lt-icon">🎧</span>
+          <span data-i18n="listen_through">Ouvir direto</span>
+        </button>
+        <span class="progress-counter" id="study-progress-counter">0 / 0</span>
+      </div>
+
+      <!-- Unified Rounded Video + Black Typing Stage -->
+      <div class="video-stage-card no-print" id="video-stage-card">
+        <div class="media-wrapper" id="media-wrapper">
+          <div id="yt-player-host" class="media-slot"></div>
+          <!-- Transparent click overlay keeps keyboard focus out of YouTube iframe so typing ALWAYS works -->
+          <div id="yt-click-shield" class="yt-click-shield hidden" title="Clique para Play / Pause (sem perder o foco da digitação)">
+            <div class="yt-play-overlay-btn" id="yt-play-overlay-btn">▶</div>
+          </div>
+          <video id="local-video-el" class="media-slot hidden" playsinline></video>
+          <div id="tts-stage" class="tts-stage hidden">
+            <div class="tts-badge">ÁUDIO OFFLINE · WEB SPEECH</div>
+            <div class="tts-wave" id="tts-wave">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <p class="tts-hint" id="tts-status-text">Pressione Play (ou Esc) para ouvir a frase</p>
+          </div>
+        </div>
+
+        <!-- Black Subtitle / Typing Strip (Refined minimalist layout matching reference video) -->
+        <div class="subtitle-strip" id="subtitle-strip">
+          <span class="strip-wpm hidden" id="strip-wpm">0 WPM</span>
+          <span class="strip-perfect-badge hidden" id="strip-perfect-badge">PERFECT</span>
+
+          <div class="strip-float-right">
+            <button class="btn-say-it-icon" id="btn-say-it" title="Falar a frase pelo microfone (voz)">🎙</button>
+            <button class="btn-loop-icon active" id="btn-loop-toggle" title="Repetir frase automaticamente com pausa (Esc para pausar)">↻</button>
+          </div>
+
+          <!-- Translation overlay (shown on Enter hold or button) -->
+          <div class="strip-translation hidden" id="strip-translation"></div>
+
+          <!-- Listen-through banner -->
+          <div class="listen-through-banner hidden" id="listen-through-banner">
+            <p data-i18n="lt_banner">Ouvindo direto (sem pausas) — Pegue o ritmo geral primeiro. Quando quiser, volte ao ditado frase por frase.</p>
+            <button class="btn-primary-pill btn-sm" id="btn-stop-listen-through" data-i18n="start_dictation">Começar ditado</button>
+          </div>
+
+          <!-- Initial calm prompt before pressing play -->
+          <div class="strip-ready-prompt hidden" id="strip-ready-prompt">
+            Pressione <strong>Play</strong> (ou <kbd>Esc</kbd>) — o vídeo pausa após cada frase. Digite o que você ouvir.
+          </div>
+
+          <!-- Main Typing Display -->
+          <div class="typing-area" id="typing-area" tabindex="0"></div>
+
+          <!-- Tap to Arrange Word Pills -->
+          <div class="arrange-pills hidden" id="arrange-pills"></div>
+
+          <!-- Shadowing PRO UI (Full local Pro: dual bars, ring, word/sound tips, voice playback, repeat until pass) -->
+          <div class="shadowing-panel hidden" id="shadowing-panel">
+            <div class="shadowing-toggles">
+              <label class="shadow-check"><input type="checkbox" id="chk-shadow-hide" /> Ocultar legenda (só ouvido)</label>
+              <label class="shadow-check"><input type="checkbox" id="chk-shadow-repeat" checked /> Repetir até passar (75+)</label>
+            </div>
+            <div class="shadowing-controls">
+              <button class="btn-shadow-mic" id="btn-shadow-record">🎙 <span data-i18n="shadow_speak">Ouvir modelo e falar</span></button>
+              <button class="btn-shadow-playback hidden" id="btn-shadow-play-mine">▶ Ouvir minha voz</button>
+              <div class="score-ring-wrap hidden" id="shadow-score-wrap">
+                <div class="score-ring" id="shadow-score-ring">0</div>
+                <span class="score-label" id="shadow-pass-status">Score</span>
+              </div>
+            </div>
+            <div class="shadow-bars hidden" id="shadow-bars">
+              <div class="shadow-bar-col">
+                <div class="shadow-bar-head"><span>Pronunciation</span><strong id="shadow-pron-val">0</strong></div>
+                <div class="shadow-bar-track"><div class="shadow-bar-fill" id="shadow-pron-fill" style="width:0%"></div></div>
+              </div>
+              <div class="shadow-bar-col">
+                <div class="shadow-bar-head"><span>Fluency</span><strong id="shadow-flu-val">0</strong></div>
+                <div class="shadow-bar-track"><div class="shadow-bar-fill" id="shadow-flu-fill" style="width:0%"></div></div>
+              </div>
+            </div>
+            <div class="shadow-word-tip hidden" id="shadow-word-tip"></div>
+            <div class="shadowing-heard" id="shadowing-heard"></div>
+          </div>
+
+          <!-- Gentle "stuck" helper bar (matches Typtation reference video) -->
+          <div class="stuck-helper-bar hidden" id="stuck-helper-bar">
+            <span data-i18n="stuck_msg">Se travar, tudo bem conferir a resposta</span>
+            <button type="button" class="btn-stuck-answer" id="btn-stuck-show-answer" data-i18n="show_answer_btn">Ver resposta</button>
+            <button type="button" class="hint-close" id="btn-close-stuck" aria-label="Fechar aviso">×</button>
+          </div>
+
+          <!-- Keyboard Shortcut Hint Bar -->
+          <div class="shortcut-hint-bar" id="shortcut-hint-bar">
+            <span><kbd>Tab</kbd> <span data-i18n="hint_answer">Resposta</span></span>
+            <span><kbd>Enter</kbd> <span data-i18n="hint_translation">Tradução</span></span>
+            <span><kbd>Esc</kbd> Play/Pause</span>
+            <span><kbd>←</kbd><kbd>→</kbd> <span data-i18n="hint_nav">Frase</span></span>
+            <span id="hint-skip-space"><kbd>␣</kbd> <span data-i18n="hint_skipping">Pulando espaço</span></span>
+            <button class="hint-close" id="btn-close-hints" aria-label="Fechar dicas">×</button>
+          </div>
+        </div>
+
+        <!-- Inline Dictation Notebook Strip (Shown in Dictation mode) -->
+        <div class="inline-dictation-strip hidden" id="inline-dictation-strip">
+          <div class="dictation-paper-row">
+            <span class="dictation-ts" id="dictation-ts">0:00</span>
+            <div class="dictation-input-col">
+              <div class="dictation-translation hidden" id="dictation-translation"></div>
+              <input type="text" id="dictation-input" class="dictation-input" autocomplete="off" spellcheck="false" placeholder="Escreva aqui o que você ouviu (pressione Enter para corrigir)" />
+              <div class="dictation-result hidden" id="dictation-result"></div>
+              <div class="dictation-feedback-msg hidden" id="dictation-feedback-msg"></div>
+            </div>
+            <div class="dictation-btns">
+              <button class="btn-say-it" id="btn-dictation-mic" title="Ditar por voz">🎙</button>
+              <button class="btn-primary-pill btn-sm" id="btn-dictation-check">Corrigir [Enter]</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transport & Aid Control Bar (Single sleek row) -->
+      <div class="transport-bar card no-print">
+        <div class="transport-left">
+          <button class="btn-play-circle" id="btn-play-pause" aria-label="Play/Pause">▶</button>
+          <button class="btn-transport" id="btn-prev-line" title="Frase anterior (←)">⏮</button>
+          <button class="btn-transport" id="btn-back-5s" title="Voltar 5s">-5s</button>
+          <button class="btn-transport" id="btn-fwd-5s" title="Avançar 5s">+5s</button>
+          <button class="btn-transport" id="btn-next-line" title="Próxima frase (→)">⏭</button>
+          <button class="btn-transport hidden" id="btn-replay-line" title="Repetir frase atual">↺</button>
+        </div>
+
+        <div class="transport-center">
+          <span class="time-label" id="time-current">0:00</span>
+          <input type="range" id="scrubber" class="green-slider" min="0" max="100" value="0" step="0.1" />
+          <span class="time-label" id="time-total">0:00</span>
+          <button class="btn-transport" id="btn-mute" title="Mudo">🔊</button>
+          <input type="range" id="volume-slider" class="green-slider volume-slider" min="0" max="100" value="100" />
+        </div>
+
+        <div class="transport-right">
+          <button class="btn-aid" id="btn-hold-answer" title="Segure ou clique para ver a resposta (Tab)">👁 <span data-i18n="aid_answer">Resposta</span></button>
+          <button class="btn-aid" id="btn-hold-translate" title="Segure ou clique para traduzir (Enter)">🌐 <span data-i18n="aid_translation">Tradução</span></button>
+          <div class="speed-wrap">
+            <button class="btn-speed" id="btn-speed">0.75x</button>
+            <div class="speed-popover hidden" id="speed-popover">
+              <button data-speed="0.5">0.5x</button>
+              <button data-speed="0.75" class="active">0.75x</button>
+              <button data-speed="1">1x</button>
+              <button data-speed="1.25">1.25x</button>
+              <button data-speed="1.5">1.5x</button>
+            </div>
+          </div>
+          <button class="btn-transport" id="btn-fullscreen" title="Tela cheia">⛶</button>
+        </div>
+      </div>
+
+      <!-- Today's Practice Stats Strip -->
+      <div class="today-strip no-print">
+        <strong data-i18n="todays_practice">Prática de hoje:</strong>
+        <span id="study-today-stats">0 frases · Palavras captadas: 0 · Sem erros: 0</span>
+      </div>
+
+      <!-- Mode Selector & Skip Space Toggle Card -->
+      <div class="mode-card card no-print">
+        <div class="mode-pills" id="mode-pills" role="radiogroup">
+          <button class="mode-pill" data-mode="arrange" data-tip="Toque nas palavras embaralhadas na ordem em que ouve." data-i18n="mode_arrange">Tap to Arrange</button>
+          <button class="mode-pill active" data-mode="common" data-tip="Digite palavras do dia a dia. Palavras menos comuns ficam visíveis." data-i18n="mode_common">Common words</button>
+          <button class="mode-pill" data-mode="every" data-tip="Digite todas as palavras da frase letra por letra." data-i18n="mode_every">Every word</button>
+          <button class="mode-pill" data-mode="dictation" data-tip="Escreva a frase inteira no caderno e receba correção em vermelho." data-i18n="mode_dictation">Dictation</button>
+          <button class="mode-pill" data-mode="shadowing" data-tip="Ouça e fale em voz alta com notas de pronúncia e fluência.">
+            <span data-i18n="mode_shadowing">Shadowing</span>
+            <span class="free-local-tag">FREE</span>
+          </button>
+        </div>
+
+        <button class="btn-skip-space active" id="btn-skip-space" data-tip="Avança automaticamente para a próxima palavra sem precisar apertar Espaço.">
+          ✓ <span data-i18n="skip_space">Pular espaço</span>
+        </button>
+      </div>
+
+      <!-- Dictation Notebook Card (Ruled Paper Skeuomorphic Card) -->
+      <div class="notebook-paper-card" id="study-notebook-card">
+        <div class="notebook-header">
+          <div>
+            <div class="nb-kicker">DICTATION NOTE</div>
+            <div class="nb-title-hand" id="nb-card-title">Video Title</div>
+          </div>
+          <div class="nb-meta-right">
+            <span id="nb-card-date">Date</span>
+            <span class="nb-progress-pill" id="nb-card-progress">0 / 0</span>
+            <button class="btn-link-green no-print" id="btn-open-full-notebook" data-i18n="nb_view_all">Ver tudo / Imprimir →</button>
+          </div>
+        </div>
+        <div class="nb-lines" id="study-notebook-lines"></div>
+        <div class="nb-footer-bar">
+          <div class="nb-legend">
+            <span><del class="red-wrong">Erro</del> = erro de escrita (acima está o inglês correto)</span>
+            <span><span class="red-caret" style="min-width:2ch">∧</span> = palavra(s) faltando (acima está o que faltou)</span>
+          </div>
+          <div class="nb-footer">— 1 —</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== NOTEBOOK LIBRARY / DETAIL VIEW ==================== -->
+    <section id="view-notebook" class="view">
+      <div id="notebook-list-container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">DICTATION NOTEBOOKS</p>
+            <h1 class="editorial-title-sm" data-i18n="nb_library_title">Seus Cadernos de Ditado</h1>
+          </div>
+        </div>
+        <div class="notebook-grid" id="notebook-grid"></div>
+      </div>
+
+      <div id="notebook-detail-container" class="hidden">
+        <div class="study-top-row no-print">
+          <button class="btn-back-pill" id="btn-back-notebooks">← <span data-i18n="nb_all">Todos os cadernos</span></button>
+          <div class="study-top-actions">
+            <button class="btn-outline-sm" id="btn-nb-write">✎ Escrever neste caderno</button>
+            <button class="btn-outline-sm" id="btn-nb-redo-red">↻ Refazer só linhas com erro (<span id="nb-red-count">0</span>)</button>
+            <button class="btn-primary-pill btn-sm" id="btn-nb-print">🖨 Imprimir A4</button>
+          </div>
+        </div>
+
+        <div class="notebook-paper-card notebook-full-paper">
+          <div class="notebook-header">
+            <div>
+              <div class="nb-kicker">DICTATION NOTE · A4 SHEET</div>
+              <div class="nb-title-hand" id="nb-detail-title">Title</div>
+            </div>
+            <div class="nb-meta-right">
+              <span id="nb-detail-date"></span>
+              <span class="nb-progress-pill" id="nb-detail-progress">0 / 0</span>
+            </div>
+          </div>
+          <p class="nb-tip no-print">Clique em qualquer palavra para destacar/apagar marca-texto, ou clique em ✎ para adicionar uma anotação pessoal.</p>
+          <div class="nb-lines" id="nb-detail-lines"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WORDBOOK (SPACED REPETITION) VIEW ==================== -->
+    <section id="view-wordbook" class="view">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">SPACED REPETITION</p>
+          <h1 class="editorial-title-sm" data-i18n="wb_title">Vocabulário Salvo</h1>
+        </div>
+        <div class="wb-header-actions">
+          <button class="btn-primary-pill" id="btn-start-review">▶ <span data-i18n="wb_start_review">Revisar agora</span></button>
+        </div>
+      </div>
+
+      <!-- Quick Add Word -->
+      <div class="card wb-add-card">
+        <input type="text" id="wb-new-word" placeholder="Adicionar palavra em inglês (ex: perseverance)" />
+        <input type="text" id="wb-new-trans" placeholder="Tradução (opcional — traduz automático)" />
+        <button class="btn-primary-pill btn-sm" id="btn-wb-add">+ Salvar</button>
+      </div>
+
+      <!-- Flashcard Review Modal Area -->
+      <div class="card wb-review-box hidden" id="wb-review-box">
+        <div class="wb-review-top">
+          <span id="wb-review-counter">1 / 5</span>
+          <button class="btn-outline-sm" id="btn-wb-close-review">Fechar revisão</button>
+        </div>
+        <div class="wb-review-word" id="wb-review-word">word</div>
+        <button class="btn-outline-sm" id="btn-wb-speak">🔊 Ouvir pronúncia</button>
+        <div class="wb-review-context" id="wb-review-context"></div>
+        <input type="text" id="wb-recall-input" class="wb-recall-input" placeholder="Recorde antes de ver: digite a tradução ou significado..." />
+        <div class="wb-review-answer hidden" id="wb-review-answer"></div>
+        <div class="wb-review-actions">
+          <button class="btn-primary-pill" id="btn-wb-show-ans">Mostrar tradução</button>
+          <div class="wb-rating-btns hidden" id="wb-rating-btns">
+            <button class="btn-rate-again" data-rate="again">Repetir</button>
+            <button class="btn-rate-good" data-rate="good">Bom</button>
+            <button class="btn-rate-easy" data-rate="easy">Fácil</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wb-list" id="wb-list"></div>
+    </section>
+
+    <!-- ==================== METHOD & GUIDE VIEW ==================== -->
+    <section id="view-method" class="view">
+      <div class="hero-compact">
+        <p class="eyebrow">CIÊNCIA DA APRENDIZAGEM · TYPEAPP</p>
+        <h1 class="editorial-title-sm">Ouça, digite e recorde. <span class="text-green">Há um motivo para cada passo.</span></h1>
+        <p class="hero-subtitle">Os métodos do TypeApp são baseados em pesquisas sobre aquisição de idiomas e memória de longo prazo.</p>
+      </div>
+
+      <div class="method-grid">
+        <article class="card method-card">
+          <span class="method-num">01</span>
+          <h3>Ouça e Digite (Dictation)</h3>
+          <p>Estudos mostram que praticar ditado desenvolve o processamento <em>bottom-up</em> — a habilidade de distinguir cada palavra dentro da fala rápida e conectada, superando exercícios tradicionais de múltipla escolha.</p>
+        </article>
+        <article class="card method-card">
+          <span class="method-num">02</span>
+          <h3>Pause em cada frase e veja erros em vermelho</h3>
+          <p>Pela <em>Noticing Hypothesis</em> (Schmidt, 1990), perceber imediatamente onde você errou ou não captou um som é o gatilho essencial para o cérebro corrigir o padrão auditivo.</p>
+        </article>
+        <article class="card method-card">
+          <span class="method-num">03</span>
+          <h3>Vocabulário e revisão espaçada</h3>
+          <p>Para vencer a curva do esquecimento (Ebbinghaus, 1885; Cepeda et al., 2006), o Vocabulário agenda revisões em intervalos crescentes — trazendo a palavra de volta exatamente antes de você esquecer.</p>
+        </article>
+        <article class="card method-card">
+          <span class="method-num">04</span>
+          <h3>Recordar antes de ver a resposta</h3>
+          <p>Tentar lembrar ativamente antes de checar (<em>Retrieval Practice</em> — Roediger &amp; Karpicke, 2006/2008) fortalece muito mais a memória do que apenas reler legendas.</p>
+        </article>
+        <article class="card method-card">
+          <span class="method-num">05</span>
+          <h3>Pratique com vídeos que você gosta</h3>
+          <p>Materiais autênticos como <strong>Friends</strong>, animações da <strong>Pixar/Disney</strong> e vídeos reais mantêm a motivação alta e expõem você ao inglês falado de verdade.</p>
+        </article>
+        <article class="card method-card">
+          <span class="method-num">PRO</span>
+          <h3>Shadowing com Nota &amp; Voz (100% liberado)</h3>
+          <p>Ouça o modelo, fale no microfone, receba notas de <strong>Pronunciation</strong> e <strong>Fluency</strong>, clique em qualquer palavra para ver dicas de som e ouça sua própria gravação para comparar.</p>
+        </article>
+      </div>
+
+      <div class="card method-controls-card">
+        <h2 class="editorial-title-xs" style="margin-bottom:12px">Atalhos &amp; Controles Rápidos</h2>
+        <div class="controls-table">
+          <div><strong>Digitar</strong><span>Digite o inglês que ouvir — letras corretas avançam automaticamente</span></div>
+          <div><strong>Se errar</strong><span>Não precisa apagar: apenas digite a letra certa para continuar</span></div>
+          <div><strong>Ver Resposta</strong><span>Segure <kbd>Tab</kbd> ou o botão 👁 Resposta (ou clique na palavra)</span></div>
+          <div><strong>Ver Tradução</strong><span>Segure <kbd>Enter</kbd> ou o botão 🌐 Tradução</span></div>
+          <div><strong>Play / Repetir</strong><span>Pressione <kbd>Esc</kbd> ou clique no vídeo · <kbd>←</kbd> / <kbd>→</kbd> troca de frase</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL: ADD VIDEO ==================== -->
+  <div class="modal-backdrop hidden" id="modal-upload">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="editorial-title-xs">Adicionar vídeo ou aula</h2>
+        <button class="modal-close" id="btn-close-upload">×</button>
+      </div>
+
+      <div class="modal-tabs" id="upload-tabs">
+        <button class="tab-btn active" data-tab="search">Buscar no YouTube</button>
+        <button class="tab-btn" data-tab="youtube">Colar Link</button>
+        <button class="tab-btn" data-tab="local">Arquivo Local</button>
+        <button class="tab-btn" data-tab="tts">Texto Offline</button>
+      </div>
+
+      <!-- Tab 0: Search YouTube directly inside TypeApp -->
+      <div id="form-search" class="upload-form">
+        <label>Pesquisar cenas de Friends, Disney, Pixar, BBC, vlogs...</label>
+        <div class="yt-search-bar">
+          <input type="text" id="yt-search-input" placeholder="Ex: Friends Joey scene english, Pixar clip, BBC English..." />
+          <button type="button" class="btn-primary-pill btn-sm" id="btn-yt-search">Buscar</button>
+        </div>
+        <div class="form-row-2">
+          <div>
+            <label>Nível ao importar</label>
+            <select id="yt-search-level">
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate" selected>Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div>
+            <label>Categoria ao importar</label>
+            <select id="yt-search-category">
+              <option value="Sitcoms & Friends">Sitcoms & Friends</option>
+              <option value="Animação & Filmes">Animação & Filmes</option>
+              <option value="BBC & Aulas">BBC & Aulas</option>
+              <option value="Daily Conversation">Daily Conversation</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Education" selected>Education</option>
+              <option value="Travel">Travel</option>
+              <option value="Business">Business</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-error hidden" id="yt-search-error"></div>
+        <div class="yt-search-results" id="yt-search-results">
+          <p class="yt-search-placeholder">Digite um tema acima e clique em Buscar para escolher vídeos direto do YouTube ✨</p>
+        </div>
+      </div>
+
+      <!-- Tab 1: YouTube URL -->
+      <form id="form-youtube" class="upload-form hidden">
+        <label>Link ou ID do YouTube</label>
+        <input type="text" id="yt-url-input" required placeholder="https://www.youtube.com/watch?v=..." />
+        <div class="form-row-2">
+          <div>
+            <label>Nível</label>
+            <select id="yt-level">
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate" selected>Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div>
+            <label>Categoria</label>
+            <select id="yt-category">
+              <option value="Daily Conversation">Daily Conversation</option>
+              <option value="Business">Business</option>
+              <option value="Travel">Travel</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Education" selected>Education</option>
+              <option value="News">News</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <label>Título personalizado (opcional — busca automático)</label>
+        <input type="text" id="yt-title-input" placeholder="Deixe vazio para usar o título do YouTube" />
+        <label>Legenda .SRT / .VTT manual (opcional — só se o vídeo não tiver legenda)</label>
+        <textarea id="yt-srt-input" rows="3" placeholder="Opcional: cole aqui conteúdo .srt ou .vtt"></textarea>
+        <div class="form-error hidden" id="yt-error"></div>
+        <button type="submit" class="btn-primary-pill btn-full" id="btn-submit-yt">Importar do YouTube</button>
+      </form>
+
+      <!-- Tab 2: Local File -->
+      <form id="form-local" class="upload-form hidden">
+        <label>Título da aula</label>
+        <input type="text" id="local-title" required placeholder="Ex: Friends S01E01 Clip" />
+        <label>Arquivo de vídeo ou áudio (.mp4, .webm, .mp3, .wav)</label>
+        <input type="file" id="local-media-file" accept="video/*,audio/*" required />
+        <label>Arquivo de legenda (.srt ou .vtt)</label>
+        <input type="file" id="local-srt-file" accept=".srt,.vtt,.txt" />
+        <textarea id="local-srt-text" rows="4" placeholder="Ou cole o conteúdo .srt / .vtt aqui..."></textarea>
+        <div class="form-row-2">
+          <div>
+            <label>Nível</label>
+            <select id="local-level">
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate" selected>Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div>
+            <label>Categoria</label>
+            <select id="local-category">
+              <option value="Daily Conversation">Daily Conversation</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Education" selected>Education</option>
+              <option value="Business">Business</option>
+              <option value="Travel">Travel</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-error hidden" id="local-error"></div>
+        <button type="submit" class="btn-primary-pill btn-full" id="btn-submit-local">Importar arquivo local</button>
+      </form>
+
+      <!-- Tab 3: TTS Script -->
+      <form id="form-tts" class="upload-form hidden">
+        <label>Título da prática</label>
+        <input type="text" id="tts-title" required placeholder="Ex: Entrevista de emprego em inglês" />
+        <label>Frases em inglês (uma por linha)</label>
+        <textarea id="tts-script" rows="6" required placeholder="Tell me a little bit about yourself.&#10;I have been working as a developer for three years.&#10;Why do you want to join our team?"></textarea>
+        <div class="form-row-2">
+          <div>
+            <label>Nível</label>
+            <select id="tts-level">
+              <option value="Beginner" selected>Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div>
+            <label>Categoria</label>
+            <select id="tts-category">
+              <option value="Daily Conversation" selected>Daily Conversation</option>
+              <option value="Business">Business</option>
+              <option value="Travel">Travel</option>
+              <option value="Education">Education</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-error hidden" id="tts-error"></div>
+        <button type="submit" class="btn-primary-pill btn-full" id="btn-submit-tts">Criar aula offline</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SUBTITLE EDITOR ==================== -->
+  <div class="modal-backdrop hidden" id="modal-sub-editor">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h2 class="editorial-title-xs">Editar e sincronizar legendas</h2>
+        <button class="modal-close" id="btn-close-sub-editor">×</button>
+      </div>
+      <div class="sub-editor-list" id="sub-editor-list"></div>
+      <div class="modal-footer-row">
+        <button class="btn-outline-sm" id="btn-sub-add-row">+ Adicionar linha</button>
+        <button class="btn-primary-pill btn-sm" id="btn-sub-save">Salvar alterações</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: VIDEO SUMMARY ==================== -->
+  <div class="modal-backdrop hidden" id="modal-summary">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="editorial-title-xs">🎉 Você digitou tudo!</h2>
+        <button class="modal-close" id="btn-close-summary">×</button>
+      </div>
+      <p id="summary-stats-line" class="summary-stats-line"></p>
+      <div class="summary-squares-wrap">
+        <p class="summary-sub">Seu resultado por frase (verde = perfeito · amarelo = poucos erros · vermelho = revisar):</p>
+        <div class="summary-squares" id="summary-squares"></div>
+      </div>
+      <div id="summary-missed-section">
+        <p class="summary-sub">Selecione palavras difíceis para salvar no seu Vocabulário:</p>
+        <div class="summary-words-list" id="summary-words-list"></div>
+      </div>
+      <div class="modal-footer-row" style="flex-wrap:wrap">
+        <button class="btn-outline-sm" id="btn-summary-share">📋 Copiar resultado</button>
+        <button class="btn-outline-sm" id="btn-summary-retry-missed">↻ Refazer só frases erradas</button>
+        <button class="btn-outline-sm" id="btn-summary-restart">Começar do início</button>
+        <button class="btn-outline-sm" id="btn-summary-save-words">+ Salvar palavras</button>
+        <button class="btn-primary-pill btn-sm" id="btn-summary-done">Continuar explorando</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <!-- YouTube IFrame Player API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="/static/app.js"></script>
+  <script src="/static/player.js"></script>
+  <script src="/static/study_tools.js"></script>
+</body>
+</html>

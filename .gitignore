@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local user database & uploaded media (auto-created and seeded on first run)
+data/typtation_local.db
+data/typtation_local.db-*
+data/media/*
+!data/media/.gitkeep
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
