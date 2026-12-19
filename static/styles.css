@@ -1,29 +1,29 @@
 /* =========================================================
-   TypeApp — Soft Pastel Rose & Lilac Feminine Stationery UI
+   Mimetic — Editorial Palette (Paper, Ink, Lacquer Red & Gold)
    ========================================================= */
 
 :root {
-  --bg: #FFF7FA;
-  --surface: #FFFFFF;
-  --surface-soft: #FCEEF5;
-  --border: #F2D7E5;
-  --border-strong: #E4B9CE;
-  --ink: #2C1D2E;
-  --ink-muted: #7C657F;
-  --green: #D94B8C;
-  --green-dark: #BE3776;
-  --green-soft: #FCE8F2;
-  --green-bright: #F472B6;
-  --lilac: #9B6CE8;
-  --lilac-soft: #F3ECFF;
+  --bg: #f5f0e8;
+  --surface: #fffdf8;
+  --surface-soft: #efe9dc;
+  --border: #ddd8cc;
+  --border-strong: #c9c2b2;
+  --ink: #1a1a2e;
+  --ink-muted: #5f5a52;
+  --green: #9e3324;
+  --green-dark: #7f271b;
+  --green-soft: #faece9;
+  --green-bright: #c8a000;
+  --lilac: #c8a000;
+  --lilac-soft: #fbf4d9;
   --amber: #E08256;
   --amber-soft: #FFF1E6;
   --red: #DC2626;
   --red-soft: #FEE2E2;
   --radius-card: 18px;
   --radius-pill: 999px;
-  --shadow-sm: 0 3px 12px rgba(190, 75, 130, 0.06);
-  --shadow-md: 0 10px 30px rgba(190, 75, 130, 0.11);
+  --shadow-sm: 0 3px 12px rgba(26, 26, 46, 0.06);
+  --shadow-md: 0 10px 30px rgba(26, 26, 46, 0.12);
   --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", Consolas, monospace;
@@ -53,7 +53,7 @@ html, body {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(255, 247, 250, 0.92);
+  background: rgba(245, 240, 232, 0.92);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
@@ -80,7 +80,7 @@ html, body {
   width: 36px;
   height: 36px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #FCE4F0 0%, #EDE2FF 100%);
+  background: linear-gradient(135deg, #faece9 0%, #fbf4d9 100%);
   border: 1px solid var(--border);
   color: var(--green);
   display: inline-flex;
@@ -453,7 +453,7 @@ html, body {
 .thumb-placeholder {
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, #E25B9A 0%, #9B6CE8 100%);
+  background: linear-gradient(135deg, #E25B9A 0%, #c8a000 100%);
   color: #FFF;
   display: flex;
   flex-direction: column;
@@ -796,7 +796,7 @@ video.media-slot {
   width: 5px;
   height: 12px;
   border-radius: 99px;
-  background: #F472B6;
+  background: #c8a000;
   transition: height 0.15s ease;
 }
 
@@ -844,7 +844,7 @@ video.media-slot {
   font-size: 12px;
   font-weight: 700;
   color: #F9A8D4;
-  background: rgba(244, 114, 182, 0.14);
+  background: rgba(200, 160, 0, 0.14);
   padding: 2px 9px;
   border-radius: 99px;
 }
@@ -911,9 +911,9 @@ video.media-slot {
 }
 
 .btn-loop-icon.active {
-  background: rgba(244, 114, 182, 0.2);
+  background: rgba(200, 160, 0, 0.2);
   color: #F9A8D4;
-  border-color: rgba(244, 114, 182, 0.45);
+  border-color: rgba(200, 160, 0, 0.45);
 }
 
 .strip-ready-prompt {
@@ -1027,7 +1027,7 @@ video.media-slot {
 }
 
 .word-token.blank-word.active-word {
-  border-bottom-color: rgba(244, 114, 182, 0.72);
+  border-bottom-color: rgba(200, 160, 0, 0.72);
 }
 
 .word-token.blank-word.done-word {
@@ -1220,7 +1220,7 @@ video.media-slot {
 
 .shadow-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, #F472B6, #4ADE80);
+  background: linear-gradient(90deg, #c8a000, #4ADE80);
   border-radius: 99px;
   transition: width 0.35s ease;
 }
@@ -1252,7 +1252,7 @@ video.media-slot {
 
 .shadow-word-tip {
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(244, 114, 182, 0.35);
+  border: 1px solid rgba(200, 160, 0, 0.35);
   border-radius: 12px;
   padding: 10px 14px;
   font-size: 13px;
@@ -1871,7 +1871,7 @@ video.media-slot {
 }
 
 .nb-line-row:hover {
-  background: rgba(252, 232, 242, 0.45);
+  background: rgba(250, 236, 233, 0.45);
 }
 
 .nb-line-row.active-line {
@@ -2016,7 +2016,7 @@ video.media-slot {
 }
 
 .nb-cover-card.Beginner { background: linear-gradient(135deg, #E25B9A, #C03A79); }
-.nb-cover-card.Intermediate { background: linear-gradient(135deg, #9B6CE8, #7546C7); }
+.nb-cover-card.Intermediate { background: linear-gradient(135deg, #c8a000, #7546C7); }
 .nb-cover-card.Advanced { background: linear-gradient(135deg, #5B3766, #3A2044); }
 
 /* YouTube Search inside Add Video Modal */
