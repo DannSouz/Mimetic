@@ -1,9 +1,5 @@
 # 🎧 Outloud (STUDIO)
 
-<p align="left">
-  <img src="static/Outloud_icon.png" alt="Outloud Icon" width="76" />
-</p>
-
 Aplicativo web **100% local**, gratuito e sem dependências externas (apenas **Python 3 stdlib + SQLite + HTML/CSS/JS**) para estudar inglês **ouvindo, digitando e praticando shadowing junto com vídeos reais**.
 
 ---
