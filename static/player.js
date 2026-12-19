@@ -1632,7 +1632,7 @@ const StudyPlayer = (() => {
           return p.mistakes === 0 ? "🟩" : p.mistakes <= 2 ? "🟨" : "🟥";
         })
         .join("");
-      const text = `TypeApp · ${video.title}\n${emojis}`;
+      const text = `Outloud · ${video.title}\n${emojis}`;
       navigator.clipboard?.writeText(text).then(() => window.showToast("Resultado copiado!")).catch(() => {});
     });
     document.getElementById("btn-summary-restart").addEventListener("click", () => {

@@ -1437,7 +1437,7 @@ def main() -> None:
     server = ThreadingHTTPServer(("127.0.0.1", PORT), TyptationHandler)
     if AUTO_SHUTDOWN:
         _start_auto_shutdown_watchdog(server)
-    print(f"TypeApp rodando em http://localhost:{PORT}")
+    print(f"Outloud rodando em http://localhost:{PORT}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

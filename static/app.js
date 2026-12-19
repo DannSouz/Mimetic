@@ -1,5 +1,5 @@
 /* =========================================================
-   Typtation Local — Core App, i18n, Router, Catalog & Modals
+   Outloud — Core App, i18n, Router, Catalog & Modals
    ========================================================= */
 
 const I18N = {
@@ -393,7 +393,7 @@ function initUploadModal() {
     document.getElementById("form-tts").classList.toggle("hidden", tab !== "tts");
   });
 
-  // Tab 0: Direct YouTube Search inside TypeApp
+  // Tab 0: Direct YouTube Search inside Outloud
   async function runYtSearch() {
     const q = document.getElementById("yt-search-input").value.trim();
     const resEl = document.getElementById("yt-search-results");

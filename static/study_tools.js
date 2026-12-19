@@ -1,5 +1,5 @@
 /* =========================================================
-   TypeApp — Dictation Notebook & Spaced Repetition Wordbook
+   Outloud — Dictation Notebook & Spaced Repetition Wordbook
    ========================================================= */
 
 const StudyTools = (() => {

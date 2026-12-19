@@ -13,3 +13,7 @@ data/media/*
 .DS_Store
 Thumbs.db
 *.log
+
+# Local Obsidian vault notes
+Documentação — Outloud.md
+Diário — Outloud (Anotações e Mudanças).md
