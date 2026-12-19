@@ -13,8 +13,8 @@
   --green: #9e3324;
   --green-dark: #7f271b;
   --green-soft: #faece9;
-  --green-bright: #c8a000;
-  --lilac: #c8a000;
+  --green-bright: #B58E2A;
+  --lilac: #B58E2A;
   --lilac-soft: #fbf4d9;
   --amber: #E08256;
   --amber-soft: #FFF1E6;
@@ -453,7 +453,7 @@ html, body {
 .thumb-placeholder {
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, #E25B9A 0%, #c8a000 100%);
+  background: linear-gradient(135deg, #252B42 0%, #1A1A2E 100%);
   color: #FFF;
   display: flex;
   flex-direction: column;
@@ -483,7 +483,7 @@ html, body {
   font-weight: 700;
   padding: 3px 10px;
   border-radius: var(--radius-pill);
-  background: #E25B9A;
+  background: #9E3324;
   color: #FFF;
 }
 
@@ -492,7 +492,7 @@ html, body {
 }
 
 .level-badge.Advanced {
-  background: #5B3766;
+  background: #272E47;
 }
 
 .duration-badge {
@@ -766,7 +766,7 @@ video.media-slot {
 .tts-stage {
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle at center, #522446 0%, #1F1124 100%);
+  background: radial-gradient(circle at center, #28242C 0%, #15141C 100%);
   color: #FFF;
   display: flex;
   flex-direction: column;
@@ -779,7 +779,7 @@ video.media-slot {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: #F9A8D4;
+  color: #E5C97B;
   background: rgba(255, 255, 255, 0.1);
   padding: 5px 14px;
   border-radius: 99px;
@@ -796,7 +796,7 @@ video.media-slot {
   width: 5px;
   height: 12px;
   border-radius: 99px;
-  background: #c8a000;
+  background: #B58E2A;
   transition: height 0.15s ease;
 }
 
@@ -843,7 +843,7 @@ video.media-slot {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
-  color: #F9A8D4;
+  color: #E5C97B;
   background: rgba(200, 160, 0, 0.14);
   padding: 2px 9px;
   border-radius: 99px;
@@ -912,7 +912,7 @@ video.media-slot {
 
 .btn-loop-icon.active {
   background: rgba(200, 160, 0, 0.2);
-  color: #F9A8D4;
+  color: #E5C97B;
   border-color: rgba(200, 160, 0, 0.45);
 }
 
@@ -1220,7 +1220,7 @@ video.media-slot {
 
 .shadow-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, #c8a000, #4ADE80);
+  background: linear-gradient(90deg, #9E3324, #B8922E);
   border-radius: 99px;
   transition: width 0.35s ease;
 }
@@ -1792,7 +1792,7 @@ video.media-slot {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  border-bottom: 1.5px solid #E5CFD9;
+  border-bottom: 1.5px solid #DDD8CC;
   padding-bottom: 12px;
   margin-bottom: 6px;
 }
@@ -1837,7 +1837,7 @@ video.media-slot {
   flex-wrap: wrap;
   margin-top: 14px;
   padding-top: 10px;
-  border-top: 1px dashed #E5CFD9;
+  border-top: 1px dashed #DDD8CC;
 }
 
 .nb-legend {
@@ -1865,7 +1865,7 @@ video.media-slot {
   align-items: flex-end;
   gap: 0;
   padding: 8px 6px 5px 0;
-  border-bottom: 1px solid #E6D8E0;
+  border-bottom: 1px solid #E6DFD3;
   cursor: pointer;
   min-height: 44px;
 }
@@ -1900,11 +1900,11 @@ video.media-slot {
 .nb-line-ts {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: #A08CA3;
+  color: #8C8478;
   min-width: 50px;
   padding: 0 10px 3px 4px;
   margin-right: 12px;
-  border-right: 1.5px solid #F2B5C7;
+  border-right: 1.5px solid #E4C4BC;
   align-self: stretch;
   display: flex;
   align-items: flex-end;
@@ -1928,13 +1928,13 @@ video.media-slot {
 .nb-line-replays {
   font-family: var(--font-hand);
   font-size: 16px;
-  color: #9A859D;
+  color: #7B746A;
   white-space: nowrap;
   padding-bottom: 2px;
 }
 
 .nb-line-empty {
-  color: #C7B7C9;
+  color: #C9C2B2;
   font-family: var(--font-sans);
   font-size: 13px;
   font-style: italic;
@@ -1943,8 +1943,8 @@ video.media-slot {
 .nb-note-text {
   font-family: var(--font-sans);
   font-size: 12px;
-  color: #9D174D;
-  background: #FCE7F3;
+  color: #7F271B;
+  background: #FAECE9;
   padding: 3px 8px;
   border-radius: 6px;
   margin-top: 4px;
@@ -1954,7 +1954,7 @@ video.media-slot {
 .nb-note-btn {
   background: none;
   border: none;
-  color: #9A859D;
+  color: #7B746A;
   cursor: pointer;
   font-size: 14px;
   padding: 2px 4px;
@@ -2015,9 +2015,9 @@ video.media-slot {
   color: var(--ink-muted);
 }
 
-.nb-cover-card.Beginner { background: linear-gradient(135deg, #E25B9A, #C03A79); }
-.nb-cover-card.Intermediate { background: linear-gradient(135deg, #c8a000, #7546C7); }
-.nb-cover-card.Advanced { background: linear-gradient(135deg, #5B3766, #3A2044); }
+.nb-cover-card.Beginner { background: linear-gradient(145deg, #3D5A4C 0%, #2C4238 100%); border-left-color: #1F3028; }
+.nb-cover-card.Intermediate { background: linear-gradient(145deg, #272E47 0%, #1A1F33 100%); border-left-color: #121626; }
+.nb-cover-card.Advanced { background: linear-gradient(145deg, #7A2E25 0%, #5B201A 100%); border-left-color: #421511; }
 
 /* YouTube Search inside Add Video Modal */
 .yt-search-bar {
@@ -2093,18 +2093,20 @@ video.media-slot {
 .nb-cover-card {
   border-radius: 14px;
   padding: 20px;
-  color: #FFF;
+  color: #FFFDF8;
   cursor: pointer;
-  transition: transform 0.15s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
   display: flex;
   flex-direction: column;
   gap: 10px;
   min-height: 170px;
-  border-left: 10px solid rgba(0, 0, 0, 0.22);
+  border-left: 10px solid rgba(0, 0, 0, 0.26);
+  box-shadow: 0 6px 18px rgba(26, 26, 46, 0.10), inset 0 1px 0 rgba(255, 253, 248, 0.14);
 }
 
 .nb-cover-card:hover {
   transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(26, 26, 46, 0.16), inset 0 1px 0 rgba(255, 253, 248, 0.18);
 }
 
 .nb-cover-title {
