@@ -1,4 +1,4 @@
-# 🎧 Outloud (STUDIO)
+# 🎧 Mimetic (STUDIO)
 
 Aplicativo web **100% local**, gratuito e sem dependências externas (apenas **Python 3 stdlib + SQLite + HTML/CSS/JS**) para estudar inglês **ouvindo, digitando e praticando shadowing junto com vídeos reais**.
 
@@ -20,7 +20,7 @@ Aplicativo web **100% local**, gratuito e sem dependências externas (apenas **P
 - **Player limpo sem spoilers:** `youtube-nocookie.com` + desativação ativa de legendas nativas + camada de clique que preserva o foco do teclado + pausa automática por frase com respiro de `1,3s`.
 - **Caderno de Ditado Progressivo (A4):** começa limpo (sem spoilers de frases futuras), registra automaticamente palavras erradas/reveladas em vermelho (`∧`) com contador de repetições (`↻`), suporta marca-texto amarelo, anotações pessoais, botão **"Refazer só linhas com erro"** e impressão em **A4**.
 - **Vocabulário (Revisão Espaçada + Active Recall):** flashcards com pronúncia, campo para recordar antes de ver a tradução e níveis de domínio persistidos no SQLite.
-- **Execução estilo aplicativo nativo no Windows:** lançador silencioso (`launch_Outloud.vbs` + `launch_Outloud.ps1`) que sobe o servidor sob demanda em `--auto-shutdown`, abre em janela limpa (`--app`) e encerra o servidor automaticamente ao fechar a janela.
+- **Execução estilo aplicativo nativo no Windows:** lançador silencioso (`launch_Mimetic.vbs` + `launch_Mimetic.ps1`) que sobe o servidor sob demanda em `--auto-shutdown`, abre em janela limpa (`--app`) e encerra o servidor automaticamente ao fechar a janela.
 
 ---
 
@@ -31,7 +31,7 @@ Aplicativo web **100% local**, gratuito e sem dependências externas (apenas **P
 - Navegador **Microsoft Edge** ou **Google Chrome** (recomendado para suporte completo à *Web Speech API*).
 
 ### Início Rápido (Windows)
-- **Modo aplicativo (sem janela de terminal, desliga sozinho ao fechar):** dê duplo clique em **`launch_Outloud.vbs`**.
+- **Modo aplicativo (sem janela de terminal, desliga sozinho ao fechar):** dê duplo clique em **`launch_Mimetic.vbs`**.
 - **Modo terminal:** dê duplo clique em **`start.bat`** ou execute:
   ```powershell
   python server.py
@@ -57,18 +57,18 @@ Aplicativo web **100% local**, gratuito e sem dependências externas (apenas **P
 ## 🗂️ Estrutura do Projeto
 
 ```text
-Outloud/
+Mimetic/
 ├── server.py              # Servidor HTTP multithread + SQLite + YouTube captions/search + auto-shutdown
 ├── start.bat              # Lançador via terminal (Windows)
-├── launch_Outloud.vbs     # Lançador silencioso sem janela de console
-├── launch_Outloud.ps1     # Inicia server.py --auto-shutdown e abre em janela --app
+├── launch_Mimetic.vbs     # Lançador silencioso sem janela de console
+├── launch_Mimetic.ps1     # Inicia server.py --auto-shutdown e abre em janela --app
 ├── static/
 │   ├── index.html         # SPA principal (Explorar, Caderno, Vocabulário, Método, Estudo)
 │   ├── app.js             # Roteador, i18n (PT-BR/EN), catálogo, modais, SoundFX e heartbeat
 │   ├── player.js          # Player unificado (YouTube/Local/TTS) e os 5 modos de estudo
 │   ├── study_tools.js     # Diff LCS caneta vermelha, Caderno A4 e Vocabulário SRS
 │   ├── styles.css         # Visual pastel rosa-blush/lilás + folha de impressão A4
-│   ├── Outloud.ico        # Ícone multi-resolução (16px–256px) para atalho Windows
-│   └── Outloud_icon.png   # Favicon e ícone em alta resolução
+│   ├── Mimetic.ico        # Ícone multi-resolução (16px–256px) para atalho Windows
+│   └── Mimetic_icon.png   # Favicon e ícone em alta resolução
 └── data/                  # Criado automaticamente em runtime (ignorado no Git)
 ```

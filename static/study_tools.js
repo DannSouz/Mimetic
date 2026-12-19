@@ -1,5 +1,5 @@
 /* =========================================================
-   Outloud — Dictation Notebook & Spaced Repetition Wordbook
+   Mimetic — Dictation Notebook & Spaced Repetition Wordbook
    ========================================================= */
 
 const StudyTools = (() => {
