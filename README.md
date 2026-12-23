@@ -1,10 +1,29 @@
-# 🎧 Mimetic (STUDIO)
+<div align="center">
 
-Aplicativo web **100% local**, gratuito e sem dependências externas (apenas **Python 3 stdlib + SQLite + HTML/CSS/JS**) para estudar inglês **ouvindo, digitando e praticando shadowing junto com vídeos reais**.
+# ₊˚⊹♡ Mimetic (STUDIO) ♡⊹˚₊
+
+🌷 **Estúdio Local de Inglês • Listening, Ditado & Shadowing com Vídeos Reais** 🌷
+
+🌸 100% local e gratuito • Python 3 stdlib + SQLite + HTML/CSS/JS 🌸
+
+<br>
+
+![Python](https://img.shields.io/badge/Python_3-FF69B4?style=for-the-badge&logo=python&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-FF8FAB?style=for-the-badge&logo=sqlite&logoColor=white)
+![JavaScript](https://img.shields.io/badge/HTML_CSS_JS-DDA0DD?style=for-the-badge&logo=javascript&logoColor=white)
+![Zero Deps](https://img.shields.io/badge/Zero_Dependências-FFB6C1?style=for-the-badge&logoColor=white)
+
+</div>
 
 ---
 
-## ✨ Recursos Principais
+## 🌸 Sobre o projeto
+
+**Mimetic** é um aplicativo web **100% local**, gratuito e sem dependências externas (apenas **Python 3 stdlib + SQLite + HTML/CSS/JS**) para estudar inglês **ouvindo, digitando e praticando shadowing junto com vídeos reais**.
+
+---
+
+## ✧ Recursos principais
 
 - **Catálogo pronto + Importação ilimitada:**
   - **19 vídeos iniciais** (492 frases sincronizadas) incluindo cenas de *Friends*, animações *Disney/Pixar*, *BBC Learning English* e conversas do dia a dia.
@@ -20,18 +39,18 @@ Aplicativo web **100% local**, gratuito e sem dependências externas (apenas **P
 - **Player limpo sem spoilers:** `youtube-nocookie.com` + desativação ativa de legendas nativas + camada de clique que preserva o foco do teclado + pausa automática por frase com respiro de `1,3s`.
 - **Caderno de Ditado Progressivo (A4):** começa limpo (sem spoilers de frases futuras), registra automaticamente palavras erradas/reveladas em vermelho (`∧`) com contador de repetições (`↻`), suporta marca-texto amarelo, anotações pessoais, botão **"Refazer só linhas com erro"** e impressão em **A4**.
 - **Vocabulário (Revisão Espaçada + Active Recall):** flashcards com pronúncia, campo para recordar antes de ver a tradução e níveis de domínio persistidos no SQLite.
-- **Execução estilo aplicativo nativo no Windows:** lançador silencioso (`launch_Mimetic.vbs` + `launch_Mimetic.ps1`) que sobe o servidor sob demanda em `--auto-shutdown`, abre em janela limpa (`--app`) e encerra o servidor automaticamente ao fechar a janela.
+- **Execução estilo aplicativo nativo no Windows:** lançador silencioso (`launch_mimetic.vbs` + `launch_mimetic.ps1`) que sobe o servidor sob demanda em `--auto-shutdown`, abre em janela limpa (`--app`) e encerra o servidor automaticamente ao fechar a janela.
 
 ---
 
-## 🚀 Como Executar
+## 🌷 Como executar
 
 ### Pré-requisitos
 - **Python 3.10+** (nenhum pacote `pip` externo é necessário — usa apenas biblioteca padrão).
 - Navegador **Microsoft Edge** ou **Google Chrome** (recomendado para suporte completo à *Web Speech API*).
 
-### Início Rápido (Windows)
-- **Modo aplicativo (sem janela de terminal, desliga sozinho ao fechar):** dê duplo clique em **`launch_Mimetic.vbs`**.
+### Início rápido (Windows)
+- **Modo aplicativo (sem janela de terminal, desliga sozinho ao fechar):** dê duplo clique em **`launch_mimetic.vbs`**.
 - **Modo terminal:** dê duplo clique em **`start.bat`** ou execute:
   ```powershell
   python server.py
@@ -42,7 +61,7 @@ Aplicativo web **100% local**, gratuito e sem dependências externas (apenas **P
 
 ---
 
-## ⌨️ Atalhos de Teclado
+## ☁️ Atalhos de teclado
 
 | Tecla | Ação |
 | :--- | :--- |
@@ -54,21 +73,35 @@ Aplicativo web **100% local**, gratuito e sem dependências externas (apenas **P
 
 ---
 
-## 🗂️ Estrutura do Projeto
+## ୨୧ Estrutura do projeto
 
 ```text
 Mimetic/
 ├── server.py              # Servidor HTTP multithread + SQLite + YouTube captions/search + auto-shutdown
 ├── start.bat              # Lançador via terminal (Windows)
-├── launch_Mimetic.vbs     # Lançador silencioso sem janela de console
-├── launch_Mimetic.ps1     # Inicia server.py --auto-shutdown e abre em janela --app
+├── launch_mimetic.vbs     # Lançador silencioso sem janela de console
+├── launch_mimetic.ps1     # Inicia server.py --auto-shutdown e abre em janela --app
 ├── static/
 │   ├── index.html         # SPA principal (Explorar, Caderno, Vocabulário, Método, Estudo)
 │   ├── app.js             # Roteador, i18n (PT-BR/EN), catálogo, modais, SoundFX e heartbeat
 │   ├── player.js          # Player unificado (YouTube/Local/TTS) e os 5 modos de estudo
 │   ├── study_tools.js     # Diff LCS caneta vermelha, Caderno A4 e Vocabulário SRS
 │   ├── styles.css         # Visual pastel rosa-blush/lilás + folha de impressão A4
-│   ├── Mimetic.ico        # Ícone multi-resolução (16px–256px) para atalho Windows
-│   └── Mimetic_icon.png   # Favicon e ícone em alta resolução
+│   ├── mimetic.ico        # Ícone multi-resolução (16px–256px) para atalho Windows
+│   └── mimetic_icon.png   # Favicon e ícone em alta resolução
 └── data/                  # Criado automaticamente em runtime (ignorado no Git)
 ```
+
+`Python` `SQLite` `HTML5` `CSS3` `JavaScript` `Inglês` `Shadowing` `Web Speech API`
+
+---
+
+<div align="center">
+
+˚₊‧꒰ა 🎀 ໒꒱ ‧₊˚
+
+🌷 por [Danna Souza](https://github.com/DannSouz) 🌷
+
+⋆｡‧˚ʚ♡ɞ˚‧｡⋆
+
+</div>
